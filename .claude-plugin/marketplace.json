@@ -1,0 +1,14 @@
+{
+  "name": "themahdiyarb-skills",
+  "description": "Offline-first Material 3 Expressive web design skill for Claude Code",
+  "owner": {
+    "name": "Mahdiyar Baladzadeh"
+  },
+  "plugins": [
+    {
+      "name": "m3e-web",
+      "source": "./",
+      "description": "Offline-first Material 3 Expressive (M3E) web design skill (Track A default + Track B/C)"
+    }
+  ]
+}

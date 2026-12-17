@@ -1,0 +1,19 @@
+{
+  "name": "m3e-web",
+  "version": "1.0.0",
+  "description": "Offline-first Material 3 Expressive (M3E) web design skill with semantic tokens, CSS linear() springs, RTL-safe layouts, and WCAG AA gates.",
+  "author": {
+    "name": "Mahdiyar Baladzadeh"
+  },
+  "license": "MIT",
+  "keywords": [
+    "material-3-expressive",
+    "material-design-3",
+    "web-design",
+    "offline-first",
+    "css-tokens",
+    "rtl",
+    "accessibility"
+  ],
+  "skills": "./"
+}

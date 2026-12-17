@@ -37,6 +37,22 @@ After installing, run these verification checks before finishing:
 
 ---
 
+### Claude Code Plugin (One-Step, v2.1.275+)
+```bash
+/plugin install m3e-web --marketplace theMahdiyarB/m3e-web-skill
+
+```
+
+*On older Claude Code versions, register the marketplace first:*
+
+```bash
+claude plugin marketplace add theMahdiyarB/m3e-web-skill
+claude plugin install m3e-web@themahdiyarb-skills
+
+```
+
+---
+
 ## 🎨 What This Skill Changes
 
 Most AI coding tools imitate Material Design superficially—slapping rounded corners, gradients, and `fonts.googleapis.com` links onto every page. `m3e-web` replaces guesswork with a deterministic decision system:
