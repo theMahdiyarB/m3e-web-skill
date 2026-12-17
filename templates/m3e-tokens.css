@@ -1,0 +1,354 @@
+/* ==========================================================================
+Material 3 Expressive (M3E) — Offline-First CSS Design Tokens (Track A)
+Zero CDN dependencies | Light, Dark & High-Contrast | CSS linear() Springs
+Seed Reference: Baseline Expressive Indigo (#4F5BD5) — regenerate with
+scripts/generate_css_theme.py for custom brand seeds.
+========================================================================== */
+
+:root {
+color-scheme: light dark;
+
+/* ------------------------------------------------------------------------
+1. TYPOGRAPHY (Self-Hosted Local First, Zero CDN Fallback)
+Load local WOFF2 files via @font-face in your app stylesheet if desired.
+------------------------------------------------------------------------ */
+--md-ref-typeface-brand: "Google Sans Flex", "Vazirmatn", system-ui, -apple-system, "Segoe UI", sans-serif;
+--md-ref-typeface-plain: "Google Sans Flex", "Vazirmatn", system-ui, -apple-system, "Segoe UI", sans-serif;
+--md-ref-typeface-mono: "Vazir Code", ui-monospace, "Cascadia Code", "SFMono-Regular", monospace;
+
+/* Baseline Type Scale (15 roles: size / line-height / weight / tracking) */
+--md-sys-typescale-display-large-size: 3.5625rem;      /* 57px */
+--md-sys-typescale-display-large-line-height: 4rem;    /* 64px */
+--md-sys-typescale-display-large-weight: 400;
+--md-sys-typescale-display-large-tracking: -0.0156rem;
+
+--md-sys-typescale-display-medium-size: 2.8125rem;     /* 45px */
+--md-sys-typescale-display-medium-line-height: 3.25rem;/* 52px */
+--md-sys-typescale-display-medium-weight: 400;
+
+--md-sys-typescale-display-small-size: 2.25rem;        /* 36px */
+--md-sys-typescale-display-small-line-height: 2.75rem; /* 44px */
+--md-sys-typescale-display-small-weight: 400;
+
+--md-sys-typescale-headline-large-size: 2rem;          /* 32px */
+--md-sys-typescale-headline-large-line-height: 2.5rem; /* 40px */
+--md-sys-typescale-headline-large-weight: 400;
+
+--md-sys-typescale-headline-medium-size: 1.75rem;      /* 28px */
+--md-sys-typescale-headline-medium-line-height: 2.25rem;/* 36px */
+--md-sys-typescale-headline-medium-weight: 400;
+
+--md-sys-typescale-headline-small-size: 1.5rem;        /* 24px */
+--md-sys-typescale-headline-small-line-height: 2rem;   /* 32px */
+--md-sys-typescale-headline-small-weight: 400;
+
+--md-sys-typescale-title-large-size: 1.375rem;         /* 22px */
+--md-sys-typescale-title-large-line-height: 1.75rem;   /* 28px */
+--md-sys-typescale-title-large-weight: 500;
+
+--md-sys-typescale-title-medium-size: 1rem;            /* 16px */
+--md-sys-typescale-title-medium-line-height: 1.5rem;   /* 24px */
+--md-sys-typescale-title-medium-weight: 500;
+
+--md-sys-typescale-title-small-size: 0.875rem;         /* 14px */
+--md-sys-typescale-title-small-line-height: 1.25rem;   /* 20px */
+--md-sys-typescale-title-small-weight: 500;
+
+--md-sys-typescale-body-large-size: 1rem;              /* 16px */
+--md-sys-typescale-body-large-line-height: 1.5rem;     /* 24px */
+--md-sys-typescale-body-large-weight: 400;
+
+--md-sys-typescale-body-medium-size: 0.875rem;         /* 14px */
+--md-sys-typescale-body-medium-line-height: 1.25rem;   /* 20px */
+--md-sys-typescale-body-medium-weight: 400;
+
+--md-sys-typescale-body-small-size: 0.75rem;           /* 12px */
+--md-sys-typescale-body-small-line-height: 1rem;       /* 16px */
+--md-sys-typescale-body-small-weight: 400;
+
+--md-sys-typescale-label-large-size: 0.875rem;         /* 14px */
+--md-sys-typescale-label-large-line-height: 1.25rem;   /* 20px */
+--md-sys-typescale-label-large-weight: 500;
+
+--md-sys-typescale-label-medium-size: 0.75rem;         /* 12px */
+--md-sys-typescale-label-medium-line-height: 1rem;     /* 16px */
+--md-sys-typescale-label-medium-weight: 500;
+
+--md-sys-typescale-label-small-size: 0.6875rem;        /* 11px */
+--md-sys-typescale-label-small-line-height: 1rem;      /* 16px */
+--md-sys-typescale-label-small-weight: 500;
+
+/* M3E Emphasized Weights (Paired with the 15 baseline sizes above) */
+--md-sys-typescale-emphasized-display-weight: 600;
+--md-sys-typescale-emphasized-headline-weight: 600;
+--md-sys-typescale-emphasized-title-weight: 700;
+--md-sys-typescale-emphasized-body-weight: 500;
+--md-sys-typescale-emphasized-label-weight: 700;
+
+/* ------------------------------------------------------------------------
+2. SHAPE SCALE (M3E Expanded 8-Step Corner Scale)
+------------------------------------------------------------------------ */
+--md-sys-shape-corner-none: 0px;
+--md-sys-shape-corner-extra-small: 4px;
+--md-sys-shape-corner-small: 8px;
+--md-sys-shape-corner-medium: 12px;
+--md-sys-shape-corner-large: 16px;
+--md-sys-shape-corner-large-increased: 20px;         /* New in M3E */
+--md-sys-shape-corner-extra-large: 28px;
+--md-sys-shape-corner-extra-large-increased: 32px;   /* New in M3E */
+--md-sys-shape-corner-extra-extra-large: 48px;       /* New in M3E */
+--md-sys-shape-corner-full: 9999px;
+
+/* ------------------------------------------------------------------------
+3. MOTION PHYSICS (M3E Spring Tokens — Expressive Default)
+Derived from Compose ExpressiveMotionTokens.kt & StandardMotionTokens.kt.
+Spatial = position, size, scale, rotation, corner-radius (may overshoot).
+Effects = color, opacity, elevation (critically damped, ZERO overshoot).
+------------------------------------------------------------------------ */
+/* Expressive Spatial Springs */
+--md-sys-motion-spring-expressive-fast-spatial-duration: 420ms;
+--md-sys-motion-spring-expressive-fast-spatial-easing: linear(
+0, 0.42 10%, 0.91 20%, 1.07 28%, 1.095 33%, 1.06 42%, 1.01 55%, 0.991 66%, 0.997 80%, 1
+);
+--md-sys-motion-spring-expressive-default-spatial-duration: 475ms;
+--md-sys-motion-spring-expressive-default-spatial-easing: linear(
+0, 0.26 10%, 0.63 20%, 0.87 30%, 0.976 40%, 1.011 50%, 1.015 57%, 1.008 72%, 1.002 86%, 1
+);
+--md-sys-motion-spring-expressive-slow-spatial-duration: 655ms;
+--md-sys-motion-spring-expressive-slow-spatial-easing: linear(
+0, 0.26 10%, 0.63 20%, 0.87 30%, 0.976 40%, 1.011 50%, 1.015 57%, 1.008 72%, 1.002 86%, 1
+);
+
+/* Standard Spatial Springs (Utilitarian, minimal bounce) */
+--md-sys-motion-spring-standard-fast-spatial-duration: 229ms;
+--md-sys-motion-spring-standard-fast-spatial-easing: linear(
+0, 0.35 10%, 0.72 20%, 0.90 32%, 0.97 45%, 0.996 65%, 1.001 80%, 1
+);
+--md-sys-motion-spring-standard-default-spatial-duration: 324ms;
+--md-sys-motion-spring-standard-default-spatial-easing: linear(
+0, 0.35 10%, 0.72 20%, 0.90 32%, 0.97 45%, 0.996 65%, 1.001 80%, 1
+);
+--md-sys-motion-spring-standard-slow-spatial-duration: 496ms;
+--md-sys-motion-spring-standard-slow-spatial-easing: linear(
+0, 0.35 10%, 0.72 20%, 0.90 32%, 0.97 45%, 0.996 65%, 1.001 80%, 1
+);
+
+/* Effects Springs (Shared by Expressive & Standard — ζ = 1.0, NO overshoot) */
+--md-sys-motion-spring-fast-effects-duration: 149ms;
+--md-sys-motion-spring-fast-effects-easing: linear(
+0, 0.235 10%, 0.549 20%, 0.76 30%, 0.918 45%, 0.982 65%, 0.996 85%, 1
+);
+--md-sys-motion-spring-default-effects-duration: 230ms;
+--md-sys-motion-spring-default-effects-easing: linear(
+0, 0.235 10%, 0.549 20%, 0.76 30%, 0.918 45%, 0.982 65%, 0.996 85%, 1
+);
+--md-sys-motion-spring-slow-effects-duration: 326ms;
+--md-sys-motion-spring-slow-effects-easing: linear(
+0, 0.235 10%, 0.549 20%, 0.76 30%, 0.918 45%, 0.982 65%, 0.996 85%, 1
+);
+
+/* Active Scheme Aliases (Defaults to Expressive; override via [data-motion="standard"]) */
+--md-sys-motion-spring-fast-spatial-duration: var(--md-sys-motion-spring-expressive-fast-spatial-duration);
+--md-sys-motion-spring-fast-spatial-easing: var(--md-sys-motion-spring-expressive-fast-spatial-easing);
+--md-sys-motion-spring-default-spatial-duration: var(--md-sys-motion-spring-expressive-default-spatial-duration);
+--md-sys-motion-spring-default-spatial-easing: var(--md-sys-motion-spring-expressive-default-spatial-easing);
+--md-sys-motion-spring-slow-spatial-duration: var(--md-sys-motion-spring-expressive-slow-spatial-duration);
+--md-sys-motion-spring-slow-spatial-easing: var(--md-sys-motion-spring-expressive-slow-spatial-easing);
+
+/* Cubic-Bezier Fallbacks (for older browsers without CSS linear()) */
+--md-sys-motion-easing-emphasized-fallback: cubic-bezier(0.2, 0, 0, 1);
+--md-sys-motion-easing-standard-fallback: cubic-bezier(0.2, 0, 0, 1);
+
+/* ------------------------------------------------------------------------
+4. STATE LAYERS, SPACING & ELEVATION
+------------------------------------------------------------------------ */
+--md-sys-state-hover-opacity: 0.08;
+--md-sys-state-focus-opacity: 0.10;
+--md-sys-state-pressed-opacity: 0.10;
+--md-sys-state-dragged-opacity: 0.16;
+--md-sys-state-disabled-container-opacity: 0.12;
+--md-sys-state-disabled-content-opacity: 0.38;
+
+--md-sys-spacing-1: 4px;
+--md-sys-spacing-2: 8px;
+--md-sys-spacing-3: 12px;
+--md-sys-spacing-4: 16px;
+--md-sys-spacing-6: 24px;
+--md-sys-spacing-8: 32px;
+
+--md-sys-elevation-0: none;
+--md-sys-elevation-1: 0 1px 2px rgba(0, 0, 0, 0.14), 0 1px 3px 1px rgba(0, 0, 0, 0.08);
+--md-sys-elevation-2: 0 1px 2px rgba(0, 0, 0, 0.16), 0 2px 6px 2px rgba(0, 0, 0, 0.10);
+--md-sys-elevation-3: 0 4px 8px 3px rgba(0, 0, 0, 0.12), 0 1px 3px rgba(0, 0, 0, 0.18);
+
+/* ------------------------------------------------------------------------
+5. COLOR ROLES — LIGHT THEME (All 48 M3E Semantic Roles)
+Note: M3E uses Tone 30 on *Container foregrounds for higher expressive pop.
+------------------------------------------------------------------------ */
+--md-sys-color-primary: #4552B5;
+--md-sys-color-on-primary: #FFFFFF;
+--md-sys-color-primary-container: #DFE0FF;
+--md-sys-color-on-primary-container: #2B379B;
+
+--md-sys-color-secondary: #5B5D72;
+--md-sys-color-on-secondary: #FFFFFF;
+--md-sys-color-secondary-container: #E0E1F9;
+--md-sys-color-on-secondary-container: #434659;
+
+--md-sys-color-tertiary: #77536D;
+--md-sys-color-on-tertiary: #FFFFFF;
+--md-sys-color-tertiary-container: #FFD7F1;
+--md-sys-color-on-tertiary-container: #5D3C55;
+
+--md-sys-color-error: #BA1A1A;
+--md-sys-color-on-error: #FFFFFF;
+--md-sys-color-error-container: #FFDAD6;
+--md-sys-color-on-error-container: #93000A;
+
+/* 7 Surface Roles (Tonal Hierarchy Replaces Drop Shadows) */
+--md-sys-color-surface: #FBF8FF;
+--md-sys-color-surface-dim: #DBD9E0;
+--md-sys-color-surface-bright: #FBF8FF;
+--md-sys-color-surface-container-lowest: #FFFFFF;
+--md-sys-color-surface-container-low: #F5F2FA;
+--md-sys-color-surface-container: #EFEDF4;
+--md-sys-color-surface-container-high: #E9E7EF;
+--md-sys-color-surface-container-highest: #E4E1E9;
+
+--md-sys-color-on-surface: #1B1B21;
+--md-sys-color-on-surface-variant: #46464F;
+--md-sys-color-outline: #777680;
+--md-sys-color-outline-variant: #C7C5D0;
+
+--md-sys-color-inverse-surface: #303036;
+--md-sys-color-inverse-on-surface: #F2EFF7;
+--md-sys-color-inverse-primary: #BCC2FF;
+--md-sys-color-scrim: #000000;
+--md-sys-color-shadow: #000000;
+
+/* Fixed Accent Roles (Identical Across Light & Dark Themes) */
+--md-sys-color-primary-fixed: #DFE0FF;
+--md-sys-color-primary-fixed-dim: #BCC2FF;
+--md-sys-color-on-primary-fixed: #000A64;
+--md-sys-color-on-primary-fixed-variant: #2B379B;
+
+--md-sys-color-secondary-fixed: #E0E1F9;
+--md-sys-color-secondary-fixed-dim: #C4C5DD;
+--md-sys-color-on-secondary-fixed: #181A2C;
+--md-sys-color-on-secondary-fixed-variant: #434659;
+
+--md-sys-color-tertiary-fixed: #FFD7F1;
+--md-sys-color-tertiary-fixed-dim: #E6B9D7;
+--md-sys-color-on-tertiary-fixed: #2D1228;
+--md-sys-color-on-tertiary-fixed-variant: #5D3C55;
+}
+
+/* Standard Motion Scheme Opt-In */
+[data-motion="standard"] {
+--md-sys-motion-spring-fast-spatial-duration: var(--md-sys-motion-spring-standard-fast-spatial-duration);
+--md-sys-motion-spring-fast-spatial-easing: var(--md-sys-motion-spring-standard-fast-spatial-easing);
+--md-sys-motion-spring-default-spatial-duration: var(--md-sys-motion-spring-standard-default-spatial-duration);
+--md-sys-motion-spring-default-spatial-easing: var(--md-sys-motion-spring-standard-default-spatial-easing);
+--md-sys-motion-spring-slow-spatial-duration: var(--md-sys-motion-spring-standard-slow-spatial-duration);
+--md-sys-motion-spring-slow-spatial-easing: var(--md-sys-motion-spring-standard-slow-spatial-easing);
+}
+
+/* Dark Theme (Automatic or Explicit via data-theme="dark") */
+@media (prefers-color-scheme: dark) {
+:root:not([data-theme="light"]) {
+--md-sys-color-primary: #BCC2FF;
+--md-sys-color-on-primary: #0F1E84;
+--md-sys-color-primary-container: #2B379B;
+--md-sys-color-on-primary-container: #DFE0FF;
+
+```
+--md-sys-color-secondary: #C4C5DD;
+--md-sys-color-on-secondary: #2D2F42;
+--md-sys-color-secondary-container: #434659;
+--md-sys-color-on-secondary-container: #E0E1F9;
+
+--md-sys-color-tertiary: #E6B9D7;
+--md-sys-color-on-tertiary: #45263D;
+--md-sys-color-tertiary-container: #5D3C55;
+--md-sys-color-on-tertiary-container: #FFD7F1;
+
+--md-sys-color-error: #FFB4AB;
+--md-sys-color-on-error: #690005;
+--md-sys-color-error-container: #93000A;
+--md-sys-color-on-error-container: #FFDAD6;
+
+--md-sys-color-surface: #131318;
+--md-sys-color-surface-dim: #131318;
+--md-sys-color-surface-bright: #39383F;
+--md-sys-color-surface-container-lowest: #0D0E13;
+--md-sys-color-surface-container-low: #1B1B21;
+--md-sys-color-surface-container: #1F1F25;
+--md-sys-color-surface-container-high: #29292F;
+--md-sys-color-surface-container-highest: #34343A;
+
+--md-sys-color-on-surface: #E4E1E9;
+--md-sys-color-on-surface-variant: #C7C5D0;
+--md-sys-color-outline: #918F9A;
+--md-sys-color-outline-variant: #46464F;
+
+--md-sys-color-inverse-surface: #E4E1E9;
+--md-sys-color-inverse-on-surface: #303036;
+--md-sys-color-inverse-primary: #4552B5;
+
+```
+
+}
+}
+
+:root[data-theme="dark"] {
+--md-sys-color-primary: #BCC2FF;
+--md-sys-color-on-primary: #0F1E84;
+--md-sys-color-primary-container: #2B379B;
+--md-sys-color-on-primary-container: #DFE0FF;
+--md-sys-color-secondary: #C4C5DD;
+--md-sys-color-on-secondary: #2D2F42;
+--md-sys-color-secondary-container: #434659;
+--md-sys-color-on-secondary-container: #E0E1F9;
+--md-sys-color-tertiary: #E6B9D7;
+--md-sys-color-on-tertiary: #45263D;
+--md-sys-color-tertiary-container: #5D3C55;
+--md-sys-color-on-tertiary-container: #FFD7F1;
+--md-sys-color-error: #FFB4AB;
+--md-sys-color-on-error: #690005;
+--md-sys-color-error-container: #93000A;
+--md-sys-color-on-error-container: #FFDAD6;
+--md-sys-color-surface: #131318;
+--md-sys-color-surface-dim: #131318;
+--md-sys-color-surface-bright: #39383F;
+--md-sys-color-surface-container-lowest: #0D0E13;
+--md-sys-color-surface-container-low: #1B1B21;
+--md-sys-color-surface-container: #1F1F25;
+--md-sys-color-surface-container-high: #29292F;
+--md-sys-color-surface-container-highest: #34343A;
+--md-sys-color-on-surface: #E4E1E9;
+--md-sys-color-on-surface-variant: #C7C5D0;
+--md-sys-color-outline: #918F9A;
+--md-sys-color-outline-variant: #46464F;
+--md-sys-color-inverse-surface: #E4E1E9;
+--md-sys-color-inverse-on-surface: #303036;
+--md-sys-color-inverse-primary: #4552B5;
+}
+
+/* High-Contrast Accessibility Override */
+@media (prefers-contrast: more) {
+:root {
+--md-sys-color-outline: var(--md-sys-color-on-surface);
+--md-sys-color-outline-variant: var(--md-sys-color-on-surface-variant);
+}
+}
+
+/* Reduced Motion Accessibility Override (M3E Spec: snap spatial, fast effects) */
+@media (prefers-reduced-motion: reduce) {
+:root {
+--md-sys-motion-spring-fast-spatial-duration: 0ms;
+--md-sys-motion-spring-default-spatial-duration: 0ms;
+--md-sys-motion-spring-slow-spatial-duration: 0ms;
+--md-sys-motion-spring-default-effects-duration: 149ms;
+--md-sys-motion-spring-slow-effects-duration: 149ms;
+}
+}

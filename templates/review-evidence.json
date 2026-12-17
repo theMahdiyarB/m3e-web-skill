@@ -1,0 +1,34 @@
+{
+"target": "index.html + styles.css",
+"track": "Track A",
+"categories": {
+"offline_integrity": {
+"status": "unverified",
+"evidence": ""
+},
+"hierarchy_and_restraint": {
+"status": "unverified",
+"evidence": ""
+},
+"m3e_tokens_and_components": {
+"status": "unverified",
+"evidence": ""
+},
+"motion_and_morphing": {
+"status": "unverified",
+"evidence": ""
+},
+"adaptive_and_rtl": {
+"status": "unverified",
+"evidence": ""
+},
+"states_and_recovery": {
+"status": "unverified",
+"evidence": ""
+},
+"accessibility_wcag_aa": {
+"status": "unverified",
+"evidence": ""
+}
+}
+}
