@@ -1,0 +1,28 @@
+name: Validate Skill
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run skill validator
+        run: python scripts/validate_skill.py
+
+      - name: Smoke-test offline scripts
+        run: |
+          python scripts/generate_css_theme.py --seed "#4552B5" --output /tmp/test-theme.css
+          python scripts/analyze_web_project.py . --format text
+          python scripts/package_zip.py
