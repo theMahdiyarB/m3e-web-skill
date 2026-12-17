@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DIST_ZIP = ROOT / "dist" / "m3e-web-skill.zip"
 ARCHIVE_PREFIX = "m3e-web"
 
-INCLUDE_ROOT_FILES = {"SKILL.md", "README.md", "LICENSE", "NOTICE.md"}
+INCLUDE_ROOT_FILES = {"SKILL.md", "AGENTS.md", "README.md", "LICENSE", "NOTICE.md"}
 INCLUDE_DIRS = {"references", "scripts", "templates", "tests"}
 EXCLUDE_PARTS = {".git", "__pycache__", ".venv", "dist"}
 
